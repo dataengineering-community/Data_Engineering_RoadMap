@@ -11,3 +11,9 @@ You will see a long roadmap below. Please don't try to take it all in at once. N
 See you in the group.
 
 **Najeeb Sulaiman** - Founder, Data Engineering Community.
+
+<details>
+<summary>span style="font-size: 1.25em; font-weight: 700;">Start Here</span></summary>
+
+This is a dropdown with text!
+</details>
