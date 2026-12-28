@@ -42,5 +42,30 @@ It will help you to see some of the consumers who depends on that work:
 <details>
 <summary><strong>Part 2: Why do you want to do this?</strong></summary>
 
-This is a dropdown with text!
+Before you open a single tutorial, I want you to answer a question honestly: why do you want to be a data engineer?
+
+I ask because this path is long, and there will be days when your pipeline fails for a reason you can’t find, when a tool’s documentation makes no sense, or when you wonder if data engineering is for you. On those days, “it pays well” or “everyone’s doing it” won't be enough reason to keep going. A clear purpose is what gets you through.
+
+There’s no wrong answer to this queation, but some answers are better informed than others.
+
+It’s worth knowing the less glamorous side too. Data engineers spend a lot of time on things that rarely make it into course descriptions:
+* Investigating why a pipeline failed overnight
+* Dealing with messy, inconsistent, incomplete data
+* Talking with people to work out what they actually need
+* Documenting, testing and maintaining work that already exists
+
+There is the satisfying parts where you build systems that other people rely on, and when they work, they work quietly and everyone benefits but be mindfull that there is the less glamorous parts too.
+
+**Write this down**
+
+Take some time and answer these for yourself:
+1.  What made me interested in data engineering in the first place?
+2.  What do I want my working life to look like in a few years?
+3.  Which kinds of work do I enjoy, and which wear me out?
+4.  Who do I want to help with my work, and how?
+5.  What will I do when this gets hard?
+
+Keep your answers somewhere you can find them. When motivation dips, they are what you will read first.
+
 </details>
+
