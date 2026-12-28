@@ -16,4 +16,4 @@ A few suggestions for reading it:
 * **Write things down:** There will be questions along the way. Answer them on paper, not in your head.
 * **Come back:** A chapter that felt abstract at the start will make much more sense after you have built something.
 
-There are no timelines in this guide because your life, your time and your starting point are different from everyone else’s, and a schedule built for someone else in mind can make you feel behind. So go at your own pace, and keep going.
+There are no timelines in this guide because your life, your time and your starting point are different from everyone else’s. So go at your own pace, and keep going.
