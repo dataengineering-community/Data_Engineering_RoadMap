@@ -13,7 +13,7 @@ See you in the group.
 **Najeeb Sulaiman** - Founder, Data Engineering Community.
 
 <details>
-<summary>span style="font-size: 1.25em; font-weight: 700;">Start Here</span></summary>
+<summary><span style="font-size: 1.25em; font-weight: 700;">Start Here</span></summary>
 
 This is a dropdown with text!
 </details>
