@@ -19,7 +19,7 @@ A few suggestions for reading it:
 There are no timelines in this guide because your life, your time and your starting point are different from everyone else’s. So go at your own pace, and keep going.
 
 <details>
-<summary><span style="font-size: 1.25em; font-weight: 700;">Part 1: Why data engineering exists</span></summary>
+<summary><strong>Part 1: Why data engineering exists</strong></summary>
 
 Let us start with a problem, and not a tool.
 
@@ -37,4 +37,10 @@ It will help you to see some of the consumers who depends on that work:
 * **Business teams** need dashboards that are correct and up to date.
 * **Applications** sometimes need data fed back into them, such as for recommendations or fraud checks.
 
+</details>
+
+<details>
+<summary><strong>Part 2: Why do you want to do this?</strong></summary>
+
+This is a dropdown with text!
 </details>
