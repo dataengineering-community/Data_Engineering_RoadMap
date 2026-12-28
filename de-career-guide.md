@@ -17,3 +17,24 @@ A few suggestions for reading it:
 * **Come back:** A chapter that felt abstract at the start will make much more sense after you have built something.
 
 There are no timelines in this guide because your life, your time and your starting point are different from everyone else’s. So go at your own pace, and keep going.
+
+<details>
+<summary><span style="font-size: 1.25em; font-weight: 700;">Part 1: Why data engineering exists</span></summary>
+
+Let us start with a problem, and not a tool.
+
+Imagine you work at a company that sells things online. Every time a customer browses, buys, returns or complains, data is created. The data sits in the website’s database, the payment provider system, the email tool, the support system and a dozen spreadsheets. Can you already see some of the problems? The data is scattered across several disconnected systems, and may contain mistakes.
+
+You work as a data engineer in the data team and someone in the business has asked your team a simple question: “How much did we really earn from customers who came through last month’s campaign?” To answer this question, you would need to pull data from five places, match the same customer across all of them, fix the mistakes, and may need do all of it again next month. 
+
+You may try to do this by hand, but it will be slow, error-prone, and would break the moment anything changes upstream.
+
+**Data engineering exists to solve this**. Data engineers build the systems that collect data from where it’s created, move it, clean it, organise it and deliver it to the people and programs that need it, reliably and repeatedly, without someone doing it manually.
+
+It will help you to see some of the consumers who depends on that work:
+* **Data Analysts** need trustworthy tables to answer business questions.
+* **Data Scientists** need clean, well-organised data before they can build any model.
+* **Business teams** need dashboards that are correct and up to date.
+* **Applications** sometimes need data fed back into them, such as for recommendations or fraud checks.
+
+</details>
