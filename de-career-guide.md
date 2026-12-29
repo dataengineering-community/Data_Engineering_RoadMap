@@ -163,3 +163,43 @@ For engineers, understannding Linux is like understanding English. Very importan
 A good way to practise is to run Linux for real, using a virtual machine, a spare computer, or a cloud machine you create for the purpose. Reading about it is not enough. You need to break things and fix them a few times.
 
 </details>
+
+<details>
+<summary><strong>Git</strong></summary>
+
+#### Why it exists.
+
+Once more than one person (or more than one version of you) changes the same files, you need a record of what changed, when and why, and a way to avoid overwriting each other's work. Without it, you end up with folders named "final", "final_v2" and "final_really_final".
+
+Git exists to solve the chaos of collaboration and the fear of breaking things. It gives engineering teams a reliable "time machine" for their code and a safe sandbox where multiple people can build features at the same time without overwriting each other's work.
+
+#### What it is
+
+Git is a version-control system that records the history of your files. GitHub is a website where Git repositories are stored and shared, and where teams review each other's changes.
+
+* Git is the tool running on your computer that tracks the snapshots.
+* GitHub / GitLab / Bitbucket are the cloud websites where teams host a shared copy of that Git project so everyone can collaborate.
+
+#### How engineers use it
+
+In data engineering, you are not just writing ad-hoc queries; you are building production systems (often in SQL, Python, dbt, or Terraform) that need to be tested and automated. Your code, configuration and documentation all live in Git. Here is what a typical day-to-day Git workflow looks like:
+
+1. **Cloning & Branching:** You never edit the live production code directly. You pull down the latest code (`git pull`) and create a separate, safe workspace called a branch (`git checkout -b fix-null-customer-ids`).
+
+2. **Saving Work (Staging & Committing):** As you fix the bug or write a new data model, you save snapshots of your progress with clear messages (`git add <file(s) name>` followed by `git commit -m "Filter out null customer IDs in staging table"`).
+
+3. **Syncing & Collaborating (Pushing & PRs):** You upload your branch to the cloud (`git push`) and open a Pull Request (PR) (sometimes called a Merge Request). This lets teammates review your SQL/Python logic line-by-line before it touches the real data warehouse.
+
+4. **Automating (CI/CD):** The moment you open a PR or merge your code, platforms like GitHub Actions automatically run tests on your code and deploy your changes to production. Don't worry about this for now, you will pick it up later.
+
+#### You are ready to move on when you can:
+
+* Create a repository, make changes, stage them, commit them, and push them to GitHub/GitLab.
+* Work on a branch and merge it back through a pull request
+* Open a Pull Request, leave a helpful review comment, and merge a PR.
+* Resolve a basic merge conflict (when two people edit the same line of a file and Git asks you which version to keep).
+* Use `.gitignore` properly so you never accidentally push sensitive files (like API keys, database passwords, or huge `.csv` data dumps) to a public repository.
+* Undo a local mistake (e.g., discarding uncommitted changes or reverting a bad commit) without deleting the folder and re-cloning it from scratch.
+* Write a README that lets a stranger understand and run your project
+
+</details>
