@@ -343,3 +343,39 @@ In modern ELT stacks, raw data is loaded into the warehouse first, and dbt then 
 Learn it after SQL and modelling. dbt is much easier to understand once you know what it’s automating.
 
 </details>
+
+## Part 7: Packaging and Automating
+Once your code works on your computer, a new problem appears: making it work everywhere else, and keeping it working as it changes.
+
+<details>
+<summary><strong>Docker</strong></summary>
+
+#### Why it exists
+
+Every engineer eventually says the infamous phrase: “But it works on my machine.” Maybe you built a Python ingestion script on your Mac using Python 3.11 and a specific version of a database driver, and it runs flawlessly. Then you push it to a Linux cloud server running Python 3.9 with a missing system library, and the entire pipeline crashes.
+
+Different operating systems, different library versions and different settings mean the same code behaves differently in different places. Docker exists to eliminate environment drift and setup headaches. It lets you package your code along with the exact operating system libraries, language version, and dependencies it needs into one portable box that runs the exact same way on your laptop, your teammate's laptop, and any cloud server.
+
+#### What it is
+
+Docker is an open-source platform that packages apps and their dependencies into lightweight, isolated boxes called containers so they run the same way on any machine.
+
+Instead of manually installing matching runtimes, libraries, and system tools on every laptop or server, you ship one standardized bundle, fixing the issue we discussed in the "why" section above.
+
+#### How engineers use it
+
+Engineers use it to run tools like Postgres, Airflow or Airbyte locally without a painful installation process. It is also used to make a pipeline run identically on a laptop and a server, and to hand a teammate a project that starts with just one command.
+
+To isolate conflicting dependencies. Running two different pipelines on the same machine that require incompatible versions of Python or libraries without them breaking each other.
+
+#### You are ready to move on when you can:
+
+* Fetch an image from Docker Hub and run it
+* Write a clean Dockerfile for a small Python script
+* Build an image, run it as a container, pass environment variables, and map a port so you can connect to a containerized database.
+* Explain the difference between an image and a container
+* Start a multi-container setup, such as an application plus a database, with Docker Compose
+* Persist data with a volume and explain why you’d need to
+* Debug a broken container by reading its logs and executing inside its shell
+
+</details>
