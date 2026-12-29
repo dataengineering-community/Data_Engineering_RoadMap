@@ -420,7 +420,7 @@ In data engineering, CI/CD is not just about testing Python functions, it's abou
 </details>
 
 ## Part 8: Moving and Orchestrating Data
-So far you have learned to store, query, shape and package data. Now we make it flow, automatically and on time.
+So far you have learned to store, query, shape and package data. Now we make it flow, automatically and on time. You will notice that the 2 tools in this section has "Air" in their name 😀.
 
 <details>
 <summary><strong>Data integration, with Airbyte</strong></summary>
