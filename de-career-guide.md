@@ -308,3 +308,38 @@ In modern data teams, data modeling is usually collaborative. Before writing tra
 This is a topic where reading and thinking matter as much as typing. Always draw out your models first.
 
 </details>
+
+<details>
+<summary><strong>dbt</strong></summary>
+
+#### Why it exists
+
+Once you know SQL and data modeling, you run into a messy reality: writing SQL in a warehouse console doesn't scale. A team ends up with dozens of scheduled queries buried in database UIs, stored procedures no one dares touch, copy-pasted business logic across 15 dashboards, and no easy way to know which tables depend on which. If an analyst edits a column name, three downstream reports can silently break.
+
+Over time, transformations written as scattered SQL scripts become hard to test, hard to document, hard to version and hard to understand. Nobody knows which script depends on which. dbt brings habits from software engineering, such as version control, tests and documentation, to SQL transformations.
+
+#### What it is
+
+dbt is an open-source (and cloud-hosted) transformation framework that sits on top of your data warehouse (like Snowflake, BigQuery, Databricks, or Redshift).
+
+It is a tool that lets you write transformations as SQL “models,” and it works out the order to run them in. It adds Jinja templating and macros for reuse, built-in testing for things like uniqueness and missing values, and generated documentation. You will also hear about packages (shared building blocks) and dbt Cloud (a hosted service).
+
+It is important to note that dbt does not move data or store data. It is a compiler and runner that takes your modular SQL SELECT statements (enhanced with a bit of Jinja templating), builds a dependency graph (DAG), and runs the right CREATE TABLE / CREATE VIEW / MERGE statements directly inside your warehouse.
+
+#### How engineers use it
+
+In modern ELT stacks, raw data is loaded into the warehouse first, and dbt then turns it into clean, modelled tables inside the warehouse. Teams review dbt changes like code, run tests automatically, and use the documentation to understand where each number comes from.
+
+#### You are ready to move on when you can:
+
+* Build a few connected models and explain how they depend on each other
+* Organizes raw tables with sources and connects models cleanly using ref() across staging and mart layers.
+* Configures materializations thoughtfully (view vs. table vs. incremental) and understands the cost/speed trade-off of each.
+* Add tests and see how they fail on purpose
+* Use a macro to avoid repeating yourself
+* Generates and reads the dbt lineage graph and documentation
+* Describe what dbt does and doesn’t do (it transforms data already in the warehouse; it doesn’t extract or load it)
+
+Learn it after SQL and modelling. dbt is much easier to understand once you know what it’s automating.
+
+</details>
