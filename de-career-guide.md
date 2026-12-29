@@ -116,3 +116,50 @@ Before we look at tools one by one, it is useful to see the whole journey in a s
 Read it from left to right. The stages are the data engineering lifecycle, and each tool in this guide mostly serves one of them. What runs underneath every stage in the diagram keeps the whole journey running reliably, which is why they come after the core skills in this guide.
 
 </details>
+
+</details>
+
+## Part 5: The foundations
+These four tools show up in almost every data engineering job, whatever else the stack contains. They are not glamorous, but everything else rests on them.
+
+<details>
+<summary><strong>Linux</strong></summary>
+
+#### Why it exists
+
+Nearly everything a data engineer builds ends up running on Linux. Servers, cloud machines and containers are mostly Linux, and tools like Docker, Airflow and Spark are built to run on it. Even if your laptop runs Windows or macOS, your pipelines will probably live somewhere else, on a machine with no mouse and no windows. If you don't understand Linux, every problem on those machines will feel like guesswork.
+
+#### What it is
+
+Simply put, Linux is an operating system. An operating system is the layer that sits between your programs and the computer hardware. Learning Linux means learning what that layer does for you:
+
+* **Files and permissions.** How the file system is organised, who owns each file, and who is allowed to read, change or run it.
+* **Processes.** What a running program is, how to see what's running, and how to stop something that has gone wrong.
+* **Memory and disk.** How a machine runs out of either, and how that shows up in practice, usually as a job that mysteriously dies.
+* **Users and access.** How multiple people and programs share a machine safely.
+* **Packages and environment.** How software is installed, and how settings such as environment variables shape how it behaves.
+* **Networking basics.** What a port is, how machines find each other, and how to check whether one can reach another.
+* **Services and logs.** How programs run in the background, and where to look when they fail.
+* **The command line and shell scripting.** The text interface you use to do all of the above, and how to turn repeated commands into a small script.
+
+#### How engineers use it
+
+Engineers use it constantly, and sometimes when something is already broken. For example, A pipeline fails overnight, and you connect to a Linux machine to read the logs. A job runs out of disk space, so you find what filled it. A script works on your laptop and fails on the server because of a permissions problem or a missing environment variable. A container won't start, and you need to understand the system underneath it to see why. Engineers who understand Linux can find and fix these problems quickly, and engineers who don't, struggles.
+
+For engineers, understannding Linux is like understanding English. Very important.
+
+#### You are ready to move on when you can:
+
+* Explain the fundamental concepts
+* Move around the file system, and create, copy, move and delete files from the command line
+* Explain absolute versus relative paths, and what a file's permissions mean
+* Check which processes are running, see how much memory and disk is free, and stop a process
+* Read a log file and search it for an error
+* Install a package and set an environment variable
+* Explain in plain words what the kernel, a process and a user each are
+* Check whether one machine can reach another on a given port
+* Write a shell script that automates something you would otherwise do manually
+
+A good way to practise is to run Linux for real, using a virtual machine, a spare computer, or a cloud machine you create for the purpose. Reading about it is not enough. You need to break things and fix them a few times.
+
+</details>
