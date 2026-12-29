@@ -379,3 +379,42 @@ To isolate conflicting dependencies. Running two different pipelines on the same
 * Debug a broken container by reading its logs and executing inside its shell
 
 </details>
+
+<details>
+<summary><strong>CI/CD</strong></summary>
+
+#### Why it exists
+
+Once you have Git, SQL/dbt, Python, and Docker, you still have a fragile human bottleneck: manual checking and manual deployment. If a teammate opens a Pull Request to change a revenue table, you have to hope they remembered to run the tests locally on their laptop—and once it's merged, someone has to manually SSH into a server or click buttons to deploy the new code. Inevitably, someone forgets a step, pushes a syntax error on a Friday afternoon, and breaks Monday morning's dashboards.
+
+CI/CD exists to automate trust and speed up safe delivery. It turns every code change into a repeatable, automated checklist so bugs get caught before they merge, and working code reaches production automatically without human copy-pasting.
+
+#### What it is
+
+CI/CD is a pair of automated practices usually implemented inside your Git platform (like GitHub Actions, GitLab CI, or Bitbucket Pipelines):
+
+* CI (Continuous Integration): The automated `bouncer`. Every time you open or update a Pull Request, a temporary cloud runner pulls your code, runs linters, unit tests, and data checks, and gives you a green checkmark or a red X before anyone merges it.
+
+* CD (Continuous Deployment / Delivery): The automated `conveyor belt`. The moment a PR is approved and merged into main, the same pipeline packages your code (e.g., builds a Docker image), deploys your updated dbt project or Python scripts, and pushes them safely to staging or production.
+
+#### How engineers use it
+
+In data engineering, CI/CD is not just about testing Python functions, it's about protecting live data warehouses and production pipelines. Day-to-day, you use it to:
+
+* **Lint & Format Automatically:** Running fast checks (like `ruff` for Python or `sqlfluff` for SQL) on every PR so teams stop arguing about indentation and style in code reviews.
+
+* **Run Automated Tests:** Executing pytest for Python extraction scripts and validating that DAGs or configs actually parse without syntax errors.
+
+* **Run "Slim CI" for dbt:** Instead of rebuilding an entire 500-table warehouse on every Pull Request (which would take forever and cost a fortune), CI builds and tests only the models you modified and their immediate downstream dependencies in a temporary PR schema, then tears that schema down when the PR closes.
+
+* **Build & Push Docker Images:** Automatically building a fresh Docker image when code merges to main, tagging it with the Git commit hash, and pushing it to a cloud registry (like Docker Hub).
+
+#### You are ready to move on when you can:
+
+* Write a basic YAML workflow file that triggers on `pull_request` and push to `main`. 
+* Configure a CI job that sets up Python, installs dependencies, runs a `linter` or `test`, and blocks merging if a test fails.
+* Store and reference secrets and environment variables safely inside your CI/CD platform instead of hardcoding credentials.
+* Read a failed run’s logs and work out what went wrong
+* Explain what you would want automated in a data project, and why
+
+</details>
