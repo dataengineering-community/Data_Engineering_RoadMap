@@ -418,3 +418,44 @@ In data engineering, CI/CD is not just about testing Python functions, it's abou
 * Explain what you would want automated in a data project, and why
 
 </details>
+
+## Part 8: Moving and Orchestrating Data
+So far you have learned to store, query, shape and package data. Now we make it flow, automatically and on time.
+
+<details>
+<summary><strong>Data integration, with Airbyte</strong></summary>
+
+#### Why it exists
+
+Before you can model data in SQL or transform it with dbt, you actually have to get it into your data warehouse. A typical company's data is scattered across dozens of places. Writing custom Python scripts from scratch for every single one means constantly fighting API rate limits, broken pagination, changing schemas, and expired authentication tokens.
+
+Airbyte exists to solve the undifferentiated heavy lifting of data ingestion (the "EL" in ELT). Instead of wasting weeks reinventing the wheel to pull data from common sources, it gives you a library of pre-built, maintained connectors so you can spend your engineering time on infrastructure, modeling, quality, and business logic.
+
+#### What it is
+
+Airbyte is an open-source (and cloud-hosted) data integration platform built to extract raw data from sources and load it reliably into destinations.
+
+Its core ideas are straightforward: a source is where data comes from, a destination is where it goes, a connection links the two, and a sync is a run that moves data. Connectors are the ready-made pieces that know how to talk to each system.
+
+#### How engineers use it
+
+In modern data teams, Airbyte replaces brittle one-off ingestion scripts with a centralized, monitored pipeline. Day-to-day, you use it to:
+
+* **Configure Pre-Built Connectors:** Pointing Airbyte at a production database or SaaS API, picking which tables/streams to sync, and sending them to your warehouse's raw schema on a schedule (e.g., every hour or daily).
+* **Choose the Right Sync Mode:** Setting up Full Refresh (re-loading a small lookup table) vs. Incremental Sync (only pulling new or updated rows using a cursor like `updated_at` so you save time and money). For relational databases, you can also configure `CDC (Change Data Capture)` to stream inserts, updates, and deletes in near real time.
+* **Handle Schema Drift Automatically:** Configuring what happens when an upstream team adds or renames a column in Stripe or Postgres—so your pipeline either adapts safely or alerts you before breaking downstream dbt models.
+* **Build Custom Connectors:** When an internal API or niche vendor doesn't have an existing connector, using Airbyte's Connector Builder (low-code YAML/UI) or Python CDK instead of starting from a blank script.
+
+#### You are ready to move on when you can:
+
+* Run Airbyte locally (using what you learned about Docker)
+* Configure a source, a destination and a connection, and run a sync
+* Explain why you would use a tool like this versus writing a Python script
+* Explain the difference between Full Refresh, Incremental (Append vs. Deduped + History), and when to use each.
+* Understand Change Data Capture (CDC) at a high level
+* Read an Airbyte sync log to diagnose a common failure
+
+**One honest note:** the concept matters more here than this specific tool. Other tools that solve the same problem exists, and you may end up with a different tool at your fisrt job.
+
+</details>
+
