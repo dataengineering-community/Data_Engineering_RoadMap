@@ -229,3 +229,48 @@ SQL is probably the most-used skill in the whole job. You will use it to explore
 * Create tables and views, and read an entity-relationship diagram
 
 </details>
+
+<details>
+<summary><strong>Python</strong></summary>
+
+#### Why it exists
+
+SQL is brilliant at asking questions of data that’s already in a database. But much of the work happens before that: calling APIs, reading files, scraping pages, handling errors, and gluing systems together. 
+
+For this, you need a general-purpose programming language. Python lets engineers extract messy data from the outside world, automate repetitive workflows, and integrate every other tool in the modern data stack.
+
+#### What it is
+
+Python is a general-purpose, high-level programming language popular for its readability and a massive ecosystem of libraries.
+
+For data engineering, you will lean on specific concepts (like control flow, functions, data structures, errors, etc), its libraries for files, APIs and databases, and pandas for working with tabular data.
+
+#### How engineers use it
+
+Python is used to pull data from APIs, read and write files, load data into databases, and forms the building blocks of orchestration tools like Airflow. It is also the language Spark’s most popular interface uses.
+
+Beginners sometimes worry they need to become software engineers building web apps or memorizing algorithms. But in reality, day-to-day data engineering Python is mostly **I/O, data contracts, and automation**:
+
+1. **Ingestion Connectors (EL):** Fetching data from REST APIs, SFTP servers, webhooks, or SaaS tools, handling pagination and retries, and landing raw files (often JSON or Parquet) into object storage.
+
+2. **File & Format Wrangling:** Converting between CSV, JSON, Parquet, and Avro; inspecting schemas; and streaming large files in chunks so you do not blow up memory.
+
+3. **Data Validation & Contracts:** Checking types, required fields, ranges, and nullability at the boundary before bad payloads poison downstream tables.
+
+4. **Orchestration & Glue Code:** Writing task definitions, custom operators, or thin CLI scripts that tie SQL models, warehouse loads, and alerts together.
+
+5. **Lightweight Transformations & Tests:** Using DataFrame libraries (like Polars or Pandas) for small-to-medium datasets or local unit tests—while pushing heavy set-based joins/aggregations back down to SQL or a distributed engine when scale demands it.
+
+#### You are ready to move on when you can:
+
+* Write functions and handle errors without copying from a tutorial
+* Read a CSV, JSON or Parquet file, transform it with pandas, and write it elsewhere
+* Call an API and store the response in a database
+* Organise code into modules and explain why you did
+* Reads configuration and secrets from environment variables
+* Manages an isolated virtual environment and dependencies
+* Handles exceptions, timeouts, and retries gracefully
+* Explain and write Object-oriented programming
+* Read someone else’s Python script and describe what it does
+
+</details>
