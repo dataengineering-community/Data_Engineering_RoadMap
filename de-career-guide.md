@@ -119,7 +119,7 @@ Read it from left to right. The stages are the data engineering lifecycle, and e
 
 </details>
 
-## Part 5: The foundations
+## Part 5: The Foundations
 These four tools show up in almost every data engineering job, whatever else the stack contains. They are not glamorous, but everything else rests on them.
 
 <details>
@@ -272,5 +272,39 @@ Beginners sometimes worry they need to become software engineers building web ap
 * Handles exceptions, timeouts, and retries gracefully
 * Explain and write Object-oriented programming
 * Read someone else’s Python script and describe what it does
+
+</details>
+
+## Part 6: Shaping Data
+Getting data into a database is only half the work. The other half is making it usable, which is about design.
+
+<details>
+<summary><strong>Data modelling</strong></summary>
+
+#### Why it exists
+
+Imagine dumping every table from every system into one place and handing it to analysts. They would each write their own version of “revenue,” get different answers, and argue about whose number is right. Data modelling exists so that data is organised around how the business thinks, and so there’s one agreed answer.
+
+It separates raw intake from business-ready tables so queries stay fast, costs stay predictable, and everyone agrees on what a metric actually means.
+
+#### What it is
+
+Data modelling is deciding how data should be structured: which tables exist, what each row represents, and how tables relate. A common approach is dimensional modelling, which splits data into fact tables (events and measurements, such as orders) and dimension tables (descriptions, such as customers or products). You’ll also meet slowly changing dimensions, which are ways of handling things that change over time, such as a customer’s address, without losing history.
+
+#### How engineers use it
+
+In modern data teams, data modeling is usually collaborative. Before writing transformations, engineers sketch what the final tables should look like. They ask what the business needs to measure, at what level of detail, and from which angles. Good models make queries simple and numbers consistent. Poor models make everyone’s life harder, for years.
+
+#### You are ready to move on when you can:
+
+* Explain the difference between a fact table and a dimension table, using an example you created
+* Choose the grain of a fact table (what exactly one row means)
+* Sketch a simple star schema for a business you know
+* Explain why you might track history in a dimension and how
+* Explain the trade-offs of SCD Type 1 vs. Type 2
+* Understand a denormalized wide table or One Big Table is the pragmatic choice
+* Understand how data modelling affects write simplicity, query speed, and warehouse spend.
+
+This is a topic where reading and thinking matter as much as typing. Always draw out your models first.
 
 </details>
