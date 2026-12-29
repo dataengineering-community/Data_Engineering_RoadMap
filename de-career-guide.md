@@ -459,3 +459,44 @@ In modern data teams, Airbyte replaces brittle one-off ingestion scripts with a 
 
 </details>
 
+<details>
+<summary><strong>Orchestration, with Airflow</strong></summary>
+
+#### Why it exists
+
+Once you have Airbyte pulling raw data, Python scripts calling APIs, and dbt transforming tables, you need a way to make them run in the right order. One way to do this is to use Linux `cron` jobs: "Run Airbyte at 6:00 AM, run dbt at 6:30 AM, send the Slack report at 7:00 AM."
+
+That works until Airbyte takes 40 minutes instead of 20. Now dbt runs on stale data, the Slack report sends wrong numbers, and if step 2 fails, you have no automatic retry, no alert, and no easy way to re-run just the failed part. Airflow exists to solve **scheduling**, **dependency management**, and **reliability** across complex multi-step data pipelines.
+
+#### What it is
+
+Apache Airflow is an open-source workflow orchestrator written in Python. It lets you describe a workflow in Python as a **DAG**, a set of **tasks** with **dependencies** that say what runs after what. Tasks use **operators** to do their actual work. Airflow’s scheduler decides what runs and when, workers execute the tasks, and a web interface lets you watch and debug runs. Its internals have been changing across versions, so check the architecture section of the current documentation rather than trusting any single diagram.
+
+#### How engineers use it
+
+In production data teams, Airflow is the central mission control for batch pipelines. Day-to-day, engineers use it to:
+
+* **Author Pipelines as Code:** Writing Python DAG files that live in Git, get code-reviewed in Pull Requests, and deploy via CI/CD, just like application software.
+
+* **Coordinate Dependencies Across Tools:** Chaining together heterogeneous systems so `dbt build` only starts after Airbyte finishes syncing Postgres and the Python API script succeeds.
+
+* **Handle Failures & Retries Automatically:** Configuring tasks to retry 3 times with a x-minute delay if an API flakes out, and sending a Slack or PagerDuty alert only if it still fails.
+
+* **Backfill Historical Data:** Easily re-running a pipeline for a past date range (for example, re-processing all of last month after fixing a bug in your business logic) without hacking your scripts.
+
+* **Monitor via the Web UI:** Using Airflow's dashboard to see which pipelines are green, red, or running late, inspect task logs, and clear failed tasks with one click to restart from the point of failure.
+
+#### You are ready to move on when you can:
+
+* Write a DAG with several dependent tasks and run it
+* Explain what each of the Airflow architecture components do
+* Use variables and configuration instead of hard-coding values
+* Explain the difference between logical_date (execution date) and the actual clock time a job runs
+* Pass data between tasks
+* Pass data safely into tasks using Jinja templates
+* Find out why a task failed and rerun it
+* Configure retries, retry delays, timeouts, and basic alerting callbacks on a task.
+
+The best way to learn Airflow is to orchestrate a project you already built. Take your Python pipeline and your dbt models and schedule them together.
+
+</details>
