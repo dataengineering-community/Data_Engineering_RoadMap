@@ -203,3 +203,29 @@ In data engineering, you are not just writing ad-hoc queries; you are building p
 * Write a README that lets a stranger understand and run your project
 
 </details>
+
+<details>
+<summary><strong>SQL</strong></summary>
+
+#### Why it exists
+
+Data in a database is only valuable if you can ask it questions. SQL was designed as a common language for doing this, so you don’t have to write custom code for every question.
+
+#### What it is
+
+SQL (Structured Query Language) is how you define, change, query and control data in relational databases and data warehouses. You will hear it split into DDL (defining structures), DML (manipulating data) and DCL (controlling access).
+
+#### How engineers use it
+
+SQL is probably the most-used skill in the whole job. You will use it to explore new data, check whether a pipeline loaded correctly, clean and reshape data, and write the transformations that turn raw tables into trusted ones. The same core language works across relational databases and data warehouses (like Postgres, Snowflake, BigQuery, or Databricks), and tools like dbt, which is why it pays to learn it well.
+
+#### You are ready to move on when you can:
+* Write queries using filters, sorting, grouping and aggregates from memory
+* Join several tables and explain what each join does to the row count
+* Use subqueries and CTEs to break a hard question into readable steps
+* Use window functions, for example ranking within groups or running totals
+* Handle messy values cleanly using `CASE WHEN` and `COALESCE()`.
+* Understand the difference between UNION and UNION ALL
+* Create tables and views, and read an entity-relationship diagram
+
+</details>
