@@ -634,3 +634,36 @@ Day-to-day, engineers use it to:
 * Explain **when not to use Spark**
 
 </details>
+
+<details>
+<summary><strong>Kafka</strong></summary>
+
+#### Why it exists
+
+Not all data arrives in tidy daily batches. Some arrives continuously, like clicks, payments and sensor readings, and needs to be handled as it happens. Kafka exists to move streams of events reliably between systems.
+
+#### What it is
+
+Apache Kafka is a distributed event-streaming platform. Producers write events to topics, topics are split into partitions, each event has an offset, and consumers (organised in consumer groups) read them. Kafka Connect moves data in and out of Kafka without custom code.
+
+#### How engineers use it
+
+Kaska is used as the backbone for real-time pipelines. Engineers use Kafka to:
+
+* **Stream Events into the Data Lake/Warehouse:** Reading live JSON or Avro events from Kafka topics (using tools like Kafka Connect, Spark Structured Streaming, or Flink) and landing them in S3/Iceberg/Delta Lake or Snowflake/BigQuery in near realtime.
+* **Power Change Data Capture (CDC):** Pairing Kafka with a tool like **Debezium** to capture every `INSERT`, `UPDATE`, and `DELETE` from a production database in real time, without hammering the database with heavy `SELECT` queries.
+* **Decouple Producers from Consumers:** Letting one checkout service publish an `order_created` event once, while the analytics warehouse, fraud-detection service, and email notification service each independently read from the same topic without interfering with each other.
+* **Enforce Data Contracts with Schemas:** Using a Schema Registry (typically with Avro or Protobuf) so an upstream app can't accidentally rename `user_id` to `userId` and silently break ten downstream consumers.
+
+#### You are ready to move on when you can:
+
+* Understand the fundamentals of stream processing
+* Explain topics, partitions, offsets, consumer groups and other Kafka concepts in plain words
+* Explain the Kafka architecture and components
+* Run Kafka locally (e.g., via Docker or Kubernetes) and write a script to produce a message to a topic and consume it back
+* Understand Consumer Lag and why it's the #1 metric you watch to know if a streaming pipeline is falling behind.
+* Explain the difference between a traditional message queue (deletes after reading) and Kafka's durable log (multiple consumers can read independently and replay history)
+* Run Kafka on cloud leveraging platforms like Confluent (They usually offer free credits)
+* Explain the trade-offs between streaming and batch processing
+
+</details>
