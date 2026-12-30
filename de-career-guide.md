@@ -546,3 +546,40 @@ So you can move on when you:
 * Understand cloud FinOps
 
 </details>
+
+
+<details>
+<summary><strong>Terraform</strong></summary>
+
+#### Why it exists
+
+Once you move to the cloud, it is tempting to set everything up by clicking around in the AWS, GCP, or Azure web console ("ClickOps"). Imagine you create an S3 bucket, tweak an IAM permission, spin up a database, and adjust a firewall rule until everything finally work.
+
+Six months later, your boss asks: "Can we build an exact copy of our production environment for staging?", now you can't remembers which 47 checkboxes were clicked. Worse, someone accidentally deletes a bucket or grants public access in the console, and there is no Git history showing who changed it or why.
+
+Terraform exists to let you build, version, and replicate cloud infrastructure safely as code.
+
+#### What it is
+
+Terraform is an **open-source infrastructure-as-code (IaC)** tool. You describe the resources you want, and Terraform compares that to what exists and makes the changes. It tracks what it manages in a state file (which teams often store remotely so everyone shares it) and lets you group reusable pieces into modules.
+
+#### How engineers use it
+
+Day-to-day, data engineers use Terraform to:
+
+* **Provision cloud resources:** Like defining object storage buckets, warehouse objects (Snowflake schemas, roles, warehouses, or BigQuery datasets) in Git.
+* **Manage IAM & Permissions Cleanly:** Creating scoped IAM roles and service accounts right next to the pipelines that use them, so every permission grant goes through a Pull Request and code review instead of quick console clicks.
+* **Spin Up Identical Environments (`dev`, `staging`, `prod`):** Using the exact same Terraform code with different variable files (`dev.tfvars`, `prod.tfvars`) so you can test a new pipeline in a safe sandbox that mirrors production.
+* **Prevent Accidental Destruction:** Running `terraform plan` inside CI/CD Pull Requests so the team can see before merging whether a change will safely add a resource or accidentally destroy a production database.
+* **Configure SaaS Data Tools:** Using Terraform providers to manage not just cloud infrastructure, but also tools like Airbyte, and Databricks in one consistent workflow.
+
+#### You are ready to move on when you can:
+
+* Explain Iac and Terraform fundamentals
+* Provision cloud resources with Terraform
+* Explain what Terraform state (`tfstate`) is and why teams store it in a remote backend instead of committing it to Git
+* Use terraform `.tfvars` to separate a `dev` environment from `prod` without copy-pasting all your code
+* Safely authenticate Terraform to cloud platforms without exposing secrets
+* Write a simple module and reuse it
+
+</details>
