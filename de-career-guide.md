@@ -505,7 +505,7 @@ The best way to learn Airflow is to orchestrate a project you already built. Tak
 
 </details>
 
-## Part 9: Where It All Runs
+## Part 9: Moving to the Cloud
 
 Everything you have built so far has probably lived on your own computer. That is the right place to start learning, but it is not where real data work happens. In a job, your pipelines run on machines you rent, in data centres you will never see, and you need to know how that world works.
 
