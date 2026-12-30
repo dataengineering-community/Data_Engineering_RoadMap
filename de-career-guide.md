@@ -120,6 +120,7 @@ Read it from left to right. The stages are the data engineering lifecycle, and e
 </details>
 
 ## Part 5: The Foundations
+
 These four tools show up in almost every data engineering job, whatever else the stack contains. They are not glamorous, but everything else rests on them.
 
 <details>
@@ -275,7 +276,8 @@ Beginners sometimes worry they need to become software engineers building web ap
 
 </details>
 
-## Part 6: Shaping Data
+## Part 6: Transforming Data
+
 Getting data into a database is only half the work. The other half is making it usable, which is about design.
 
 <details>
@@ -345,6 +347,7 @@ Learn it after SQL and modelling. dbt is much easier to understand once you know
 </details>
 
 ## Part 7: Packaging and Automating
+
 Once your code works on your computer, a new problem appears: making it work everywhere else, and keeping it working as it changes.
 
 <details>
@@ -420,6 +423,7 @@ In data engineering, CI/CD is not just about testing Python functions, it's abou
 </details>
 
 ## Part 8: Moving and Orchestrating Data
+
 So far you have learned to store, query, shape and package data. Now we make it flow, automatically and on time. You will notice that the 2 tools in this section has "Air" in their name 😀.
 
 <details>
@@ -502,6 +506,7 @@ The best way to learn Airflow is to orchestrate a project you already built. Tak
 </details>
 
 ## Part 9: Where It All Runs
+
 Everything you have built so far has probably lived on your own computer. That is the right place to start learning, but it is not where real data work happens. In a job, your pipelines run on machines you rent, in data centres you will never see, and you need to know how that world works.
 
 <details>
@@ -547,7 +552,6 @@ So you can move on when you:
 
 </details>
 
-
 <details>
 <summary><strong>Terraform</strong></summary>
 
@@ -581,5 +585,52 @@ Day-to-day, data engineers use Terraform to:
 * Use terraform `.tfvars` to separate a `dev` environment from `prod` without copy-pasting all your code
 * Safely authenticate Terraform to cloud platforms without exposing secrets
 * Write a simple module and reuse it
+
+</details>
+
+
+## Part 10: Big and Fast Data
+
+Up to now, we have assumed data fits comfortably on one machine and arrives in tidy batches. Sometimes it doesn't. Sometimes there is so much of it that one machine can't process it in a reasonable time. Sometimes it never stops arriving, like clicks, payments or sensor readings, and waiting until tomorrow to look at it is too late.
+
+<details>
+<summary><strong>Spark</strong></summary>
+
+#### Why it exists
+
+Single-machine tools like Python, Pandas, or DuckDB are fast and convenient, right up until your dataset outgrows the memory (RAM) and CPU of a single server. When you need to join, clean, or aggregate hundreds of gigabytes (or terabytes) of clickstream logs, IoT events, or transaction history, a single laptop or VM either crashes with an `OutOfMemory` error or takes all night to finish.
+
+Apache Spark exists to solve the limits of a single computer. It lets you write familiar SQL or Python logic once and automatically spread the heavy lifting across a cluster of dozens or hundreds of machines working in parallel.
+
+#### What it is
+
+Apache Spark is a distributed processing engine. Most people today work with its DataFrame and Spark SQL interfaces, which is familiar if you know pandas and SQL.
+
+Under the hood, there are massive infrastructure concepts which are important to how Spark operates.
+
+Spark can process both batch and streaming data.
+
+#### How engineers use it
+
+In modern stacks, engineers usually leverage managed platforms like Databricks, AWS EMR, or Google Cloud Dataproc to run Spark. Some teams also run and self-manage their Spark cluster on Kubernetes.
+
+Day-to-day, engineers use it to:
+
+* **Process Massive Files in a Data Lake:** Reading terabytes of raw JSON, CSV, or Parquet from object storage (S3/GCS), cleaning schemas, deduplicating records, and writing optimized Parquet or Delta/Iceberg tables back out.
+
+* **Handle Complex or Unstructured Logic:** Tackling transformations that are awkward in pure SQL (like parsing deeply nested payloads, running custom Python logic, or integrating directly with machine learning feature pipelines).
+
+
+#### You are ready to move on when you can:
+
+* Explain why Spark is needed and what existed before it
+* Understand Spark architecture
+* Write a clean PySpark script that reads Parquet/CSV/JSON, selects/filters columns, joins two DataFrames, aggregates data, and writes partitioned Parquet back out.
+* Explain the difference between Transformations (lazy) and Actions (eager), and why that matters for debugging.
+* Understand Partitions and Shuffles (and why operations like `groupBy` and `join` are much more expensive than `filetr` and `select`).
+* Use a **Broadcast Join** when joining a huge table with a tiny lookup table to avoid a costly shuffle.
+* Implement Spark performance tuning
+* Run Spark on cloud infrastruture
+* Explain **when not to use Spark**
 
 </details>
