@@ -500,3 +500,49 @@ In production data teams, Airflow is the central mission control for batch pipel
 The best way to learn Airflow is to orchestrate a project you already built. Take your Python pipeline and your dbt models and schedule them together.
 
 </details>
+
+## Part 9: Where It All Runs
+Everything you have built so far has probably lived on your own computer. That is the right place to start learning, but it is not where real data work happens. In a job, your pipelines run on machines you rent, in data centres you will never see, and you need to know how that world works.
+
+<details>
+<summary><strong>The Cloud</strong></summary>
+
+#### Why it exists
+
+Your laptop is great for learning SQL, writing Python scripts, and testing small Docker containers, until a real company shows up with 50 terabytes of data, 200 stakeholders hitting dashboards at 9:00 AM, and a pipeline that must run reliably 24/7 even when your laptop is closed. Buying, wiring, cooling, and securing physical servers in an office basement is slow, expensive, and impossible to scale up for a 10-minute spike in traffic.
+
+The cloud exists to give data engineers on-demand, pay-as-you-go infrastructure. Instead of waiting months for IT to rack a new server, you can spin up practically unlimited storage and compute in seconds, and shut it down the moment your job finishes so you stop paying for it.
+
+#### What it is
+
+"The cloud" is simply someone else's massive, well-managed data center that you rent over the internet through a web console, CLI, or code.
+
+Cloud platforms offer building blocks for data work: object storage for a **data lake**, managed databases, **data warehouses**, services for ETL and orchestration, and compute. **IAM** (identity and access management) controls who can do what, and a **data catalog** helps people find and understand the data.
+
+A word of advice before you start: You do not need to learn all the three major cloud platforms (AWS, GCP, and Azure) at once. Pick the one most common in the jobs you are targeting and the place you want to work, and go deep. Learn the core building blocks because the fundamental concepts can be transferred across all three.
+
+#### How engineers use it
+
+Most production data work today runs on a cloud platform. Engineers store raw files in a data lake, load and model data in a warehouse, run jobs on managed compute, and use Python libraries to talk to all of it from code.
+
+**Important note:** Set a spending alert before you experiment with anything. Every engineer has a story about a forgotten resource and a surprising bill, and it's better not to add yours.
+
+#### You are ready to move on when you can:
+
+Cloud is like a `many-in-one` tool because there are several services across different areas of cloud computing, so if you are not strategic with your learning you can get drown in its ocean. 
+
+The simple strategy to mastering cloud is to understand the 4 foundational layers that every other services depends on:
+
+* IAM (identity and access management)
+* Networking
+* Compute
+* Storage
+
+So you can move on when you:
+
+* Understand the cloud fundamentals
+* Understand services across the foundations mentioned above and how to implement them
+* Run several data workloads on the cloud
+* Understand cloud FinOps
+
+</details>
