@@ -115,7 +115,7 @@ Before we look at tools one by one, it is useful to see the whole journey in a s
 
 ![iamge](image/de-big-picture.png)
 
-Read it from left to right. The stages are the data engineering lifecycle, and each tool in this guide mostly serves one of them. What runs underneath every stage in the diagram keeps the whole journey running reliably, which is why they come after the core skills in this guide.
+Read it from left to right. The stages are the data engineering lifecycle, and each tool in this guide mostly serves one of them. What runs underneath every stage in the diagram keeps the whole journey running reliably. This is by no means exhaustive, but enough to get you started and keep you going.
 
 </details>
 
