@@ -29,7 +29,11 @@ Let us start with a problem, and not a tool.
 
 Imagine you work at a company that sells things online. Every time a customer browses, buys, returns or complains, data is created. The data sits in the website’s database, the payment provider system, the email tool, the support system and a dozen spreadsheets. Can you already see some of the problems? The data is scattered across several disconnected systems, and may contain mistakes.
 
-You work as a data engineer in the data team and someone in the business has asked your team a simple question: “How much did we really earn from customers who came through last month’s campaign?” To answer this question, you would need to pull data from five places, match the same customer across all of them, fix the mistakes, and may need do all of it again next month. 
+You work as a data engineer in the data team and someone in the business has asked your team a simple question: 
+
+“How much did we really earn from customers who came through last month’s campaign?”
+
+To answer this question, you would need to pull data from five places, match the same customer across all of them, fix the mistakes, and may need do all of it again next month. 
 
 You may try to do this by hand, but it will be slow, error-prone, and would break the moment anything changes upstream.
 
@@ -87,8 +91,8 @@ For any tool, before you touch it, find an answer to each of these:
 
 This guide answers these for you, but when you meet a tool that is not here, ask them yourself.
 
-### Learn the order for a reason
-The order in this guide is not arbitrary. Each part builds on the last: you need to work with data (SQL and Python) before you can transform it (modelling and dbt), transform it before you can automate it (Docker, CI/CD, Airflow), and automate it before scale makes sense (cloud, Spark, Kafka). Skipping steps is possible, but you will often find yourself returning to fill the gap.
+### Learn in order
+The order in this guide is not arbitrary. Each part builds on the last: you need to work with data (SQL and Python) before you can transform it (modelling and dbt), transform it before you can automate it (Docker, Airflow), and automate it before scale makes sense (cloud, Spark, Kafka). Skipping steps is possible, but you will often find yourself returning to fill the gap.
 
 ### Then learn by building
 
@@ -544,7 +548,7 @@ Cloud is like a `many-in-one` tool because there are several services across dif
 
 The simple strategy to mastering cloud is to understand the 4 foundational layers that every other services depends on:
 
-* IAM (identity and access management)
+* IAM (Identity and Access Management)
 * Networking
 * Compute
 * Storage
