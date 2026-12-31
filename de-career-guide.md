@@ -20,6 +20,8 @@ A few suggestions for reading it:
 
 There are no timelines in this guide because your life, your time and your starting point are different from everyone else’s. So go at your own pace, and keep going.
 
+## Start Here
+
 <details>
 <summary><strong>Part 1: Why data engineering exists</strong></summary>
 
@@ -672,7 +674,7 @@ Kaska is used as the backbone for real-time pipelines. Engineers use Kafka to:
 
 </details>
 
-### Soft Skills
+## Soft Skills
 
 The technical skills get you in the door, but the soft skills decide how far you go. That is the reality.
 
@@ -687,7 +689,7 @@ Data engineers don’t work alone. You sit between the people who create data an
 
 You can practise all of these now, without a job: write READMEs for your projects, explain what you built to a friend, ask thoughtful questions in communities, and review someone else’s code when invited.
 
-### A last word
+## A last word
 You will feel stuck often, and you will sometimes feel behind. That feeling is part of learning something hard, not proof that you can’t. Go back to what you wrote in Part 2, keep your projects interesting enough to finish, and find people to learn with.
 
 This field is built by people who kept going after the confusing days. We hope you will be one of them.
