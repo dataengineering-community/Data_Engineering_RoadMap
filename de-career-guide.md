@@ -1,5 +1,7 @@
 # The Data Engineering Guide
 
+A beginner's data engineering guide covering why every tool exists, what it is, how it's actually used, and how to know you are ready to move on.
+
 ## How to use this guide
 
 Imagine you could sit down with someone who has done this job for years and ask them, “Where do I start, and why?” This guide is meant to be that conversation, for the many people who don’t have that someone.
