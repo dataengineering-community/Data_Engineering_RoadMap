@@ -667,3 +667,18 @@ Kaska is used as the backbone for real-time pipelines. Engineers use Kafka to:
 * Explain the trade-offs between streaming and batch processing
 
 </details>
+
+### Soft Skills
+
+The technical skills get you in the door, but the soft skills decide how far you go. That is the reality.
+
+Data engineers don’t work alone. You sit between the people who create data and the people who use it, and a lot of your job is understanding both. Here are some of the skills you need to build alongside the technical ones:
+
+* **Asking good questions:** Questions like “What decision will this data help you make?” would save weeks of building the wrong thing.
+* **Communicating clearly:** Communication is a very important part of any career but it is especially important for data engineers. You will explain technical problems to people who are not technical, provide updates on projects and lead presentations. Make intentional efforts to improve your communication skills.
+* **Writing things down:** Documentation, README files and clear commit messages are a kindness to your future self and your team. Always write things down.
+* **Taking ownership:** When a something breaks, someone has to care. Be the person who does. It will scale your career quickly.
+* **Giving and receiving feedback:** Code review will feel personal at first. It is not and remember the review is about your code not you. Getting your code/project reviewed and reviewing someone else's work is one of the fastest ways to improve.
+* **Staying curious and humble:** Tools change constantly. The engineers who last are the ones who keep learning and say “I don’t know yet” without embarrassment.
+
+You can practise all of these now, without a job: write READMEs for your projects, explain what you built to a friend, ask thoughtful questions in communities, and review someone else’s code when invited.
