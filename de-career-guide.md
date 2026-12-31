@@ -113,6 +113,8 @@ There are more tips but this should do for now, else this guide will turn into a
 
 Before we look at tools one by one, it is useful to see the whole journey in a single picture. Data is created somewhere, collected, moved in, stored, shaped and finally put to use. You can reference this map as you learn: whenever you meet a new tool, ask which stage it serves.
 
+![iamge](image/DE-big-picture.png)
+
 Read it from left to right. The stages are the data engineering lifecycle, and each tool in this guide mostly serves one of them. What runs underneath every stage in the diagram keeps the whole journey running reliably, which is why they come after the core skills in this guide.
 
 </details>
