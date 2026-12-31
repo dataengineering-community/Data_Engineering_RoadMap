@@ -682,3 +682,8 @@ Data engineers don’t work alone. You sit between the people who create data an
 * **Staying curious and humble:** Tools change constantly. The engineers who last are the ones who keep learning and say “I don’t know yet” without embarrassment.
 
 You can practise all of these now, without a job: write READMEs for your projects, explain what you built to a friend, ask thoughtful questions in communities, and review someone else’s code when invited.
+
+### A last word
+You will feel stuck often, and you will sometimes feel behind. That feeling is part of learning something hard, not proof that you can’t. Go back to what you wrote in Part 2, keep your projects interesting enough to finish, and find people to learn with.
+
+This field is built by people who kept going after the confusing days. We hope you will be one of them.
