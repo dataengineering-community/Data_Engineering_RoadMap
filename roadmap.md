@@ -46,17 +46,6 @@ This roadmap is designed to help you navigate the world of data engineering, fro
 
 </details>
 
-<details>
-<summary><strong>Working as a Data Engineer</strong></summary>
-
-- Translating business requirements into data requirements
-- Reading technical documentation
-- Problem solving and debugging
-- Technical communication and collaboration
-- Writing clear project documentation
-
-</details>
-
 ---
 
 ## 2. Linux
